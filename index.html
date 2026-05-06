@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+cursor:none;
+}
+
+body{
+background:#04010b;
+overflow:hidden;
+color:white;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top right,#ff00aa55,transparent),
+radial-gradient(circle at bottom left,#7a00ff66,transparent),
+#04010b;
+z-index:-5;
+}
+
+/* STARS */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-4;
+}
+
+.stars span{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* HEART CURSOR */
+
+.cursor{
+position:fixed;
+font-size:24px;
+pointer-events:none;
+animation:fade 1s forwards;
+z-index:9999;
+}
+
+@keyframes fade{
+to{
+opacity:0;
+transform:translateY(-20px);
+}
+}
+
+/* PAGE */
+
+.page{
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+text-align:center;
+overflow-y:auto;
+position:absolute;
+top:0;
+left:0;
+}
+
+.active{
+display:flex;
+animation:show 1s;
+}
+
+@keyframes show{
+from{
+opacity:0;
+transform:scale(1.05);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* TITLES */
+
+.title{
+font-size:6rem;
+background:linear-gradient(90deg,#ff5fd2,#fff,#ff9bf0);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:30px;
+}
+
+.text{
+font-size:2rem;
+line-height:2.4;
+max-width:1000px;
+color:#ffe6fb;
+}
+
+/* BUTTON */
+
+.btn{
+margin-top:45px;
+padding:22px 55px;
+border:none;
+border-radius:60px;
+background:linear-gradient(45deg,#ff009d,#ff66d9);
+color:white;
+font-size:1.4rem;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 0 25px rgba(255,0,157,0.5);
+transition:0.4s;
+animation:pulse 2s infinite;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+/* PARTY */
+
+.party span{
+position:absolute;
+top:-100px;
+font-size:30px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(1200px) rotate(720deg);
+opacity:0;
+}
+}
+
+/* PHOTOS */
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:35px;
+margin-top:40px;
+}
+
+.card{
+width:320px;
+height:450px;
+border-radius:35px;
+overflow:hidden;
+position:relative;
+animation:float 5s infinite ease-in-out;
+box-shadow:0 0 40px rgba(255,255,255,0.15);
+}
+
+.card:nth-child(2){
+animation-delay:1s;
+}
+
+.card:nth-child(3){
+animation-delay:2s;
+}
+
+@keyframes float{
+0%{transform:translateY(0px) scale(1);}
+50%{transform:translateY(-18px) scale(1.03);}
+100%{transform:translateY(0px) scale(1);}
+}
+
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:1s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+width:100%;
+padding:20px;
+font-size:1.5rem;
+background:linear-gradient(transparent,#000);
+}
+
+/* LOVE CARDS */
+
+.love-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+width:100%;
+max-width:1100px;
+margin-top:40px;
+}
+
+.love-card{
+padding:35px;
+background:rgba(255,255,255,0.08);
+border-radius:30px;
+backdrop-filter:blur(12px);
+font-size:1.5rem;
+line-height:2;
+animation:float 5s infinite ease-in-out;
+}
+
+/* CHAT */
+
+.chat{
+margin-top:40px;
+width:100%;
+max-width:850px;
+display:flex;
+flex-direction:column;
+gap:22px;
+}
+
+.msg{
+padding:22px 26px;
+border-radius:25px;
+font-size:1.5rem;
+max-width:80%;
+line-height:1.8;
+animation:show 1s;
+}
+
+.left{
+align-self:flex-start;
+background:#1f1133;
+}
+
+.right{
+align-self:flex-end;
+background:#ff009d;
+}
+
+/* LETTER */
+
+.letter{
+margin-top:40px;
+padding:50px;
+max-width:1000px;
+background:rgba(255,255,255,0.08);
+border-radius:35px;
+backdrop-filter:blur(16px);
+font-size:1.7rem;
+line-height:2.6;
+color:#ffe8fb;
+}
+
+/* SECRET */
+
+.secret{
+margin-top:50px;
+font-size:3rem;
+cursor:pointer;
+animation:pulse 2s infinite;
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#140021;
+padding:40px;
+border-radius:30px;
+display:none;
+z-index:999;
+box-shadow:0 0 40px rgba(255,0,157,0.5);
+font-size:1.7rem;
+text-align:center;
+max-width:90%;
+}
+
+/* FINAL */
+
+.final{
+font-size:6rem;
+background:linear-gradient(90deg,#ff5fd2,#fff,#ff9bf0);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.title{
+font-size:3.8rem;
+}
+
+.text{
+font-size:1.35rem;
+}
+
+.btn{
+font-size:1.1rem;
+padding:18px 40px;
+}
+
+.card{
+width:90%;
+max-width:330px;
+height:430px;
+}
+
+.overlay{
+font-size:1.1rem;
+}
+
+.love-card{
+font-size:1.15rem;
+}
+
+.msg{
+font-size:1.08rem;
+}
+
+.letter{
+font-size:1.2rem;
+padding:28px;
+}
+
+.final{
+font-size:3.6rem;
+}
+
+.secret{
+font-size:2rem;
+}
+
+.popup{
+font-size:1.2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="stars"></div>
+
+<!-- PAGE 1 -->
+
+<section class="page active">
+
+<h1 class="title">Hey Irha ✨</h1>
+
+<p class="text" id="typing"></p>
+
+<button class="btn" onclick="nextPage()">
+Enter Carefully 🎁
+</button>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page">
+
+<h1 class="title">Loading...</h1>
+
+<p class="text">
+Initializing cutest person on earth 😭💖
+</p>
+
+<button class="btn" onclick="nextPage()">
+Continue ✨
+</button>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page">
+
+<div class="party">
+<span style="left:5%;animation-delay:0s;">🎉</span>
+<span style="left:15%;animation-delay:2s;">✨</span>
+<span style="left:25%;animation-delay:1s;">🎊</span>
+<span style="left:35%;animation-delay:3s;">💖</span>
+<span style="left:50%;animation-delay:0s;">🎉</span>
+<span style="left:65%;animation-delay:2s;">✨</span>
+<span style="left:75%;animation-delay:1s;">💖</span>
+<span style="left:90%;animation-delay:4s;">🎊</span>
+</div>
+
+<h1 class="title">Happy Birthday Irha 👑❤️</h1>
+
+<p class="text">
+Aaj officially duniya aur bhi zyada pretty ho gayi 😭✨
+</p>
+
+<button class="btn" onclick="nextPage()">
+Next Surprise 💖
+</button>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page">
+
+<h1 class="title">The Prettiest Girl Ever 💖</h1>
+
+<div class="gallery">
+
+<div class="card">
+<img src="photo1.jpg">
+<div class="overlay">Ye smile illegal honi chahiye 😭❤️</div>
+</div>
+
+<div class="card">
+<img src="photo2.jpg">
+<div class="overlay">Too pretty yaar ✨</div>
+</div>
+
+<div class="card">
+<img src="photo3.jpg">
+<div class="overlay">Princess vibes only 👑</div>
+</div>
+
+</div>
+
+<button class="btn" onclick="nextPage()">
+Continue 👀
+</button>
+
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page">
+
+<h1 class="title">Why Aap Special Ho 🌸</h1>
+
+<div class="love-grid">
+
+<div class="love-card">
+💖 Aapki smile literally mood fresh kar deti hai
+</div>
+
+<div class="love-card">
+👀 Aapka attitude cute bhi hai aur dangerous bhi
+</div>
+
+<div class="love-card">
+✨ Aapka message aate hi stupid si smile aa jati hai
+</div>
+
+<div class="love-card">
+🌸 Honestly... aap mere liye bohot special ho
+</div>
+
+</div>
+
+<button class="btn" onclick="nextPage()">
+Aur Dekho ✨
+</button>
+
+</section>
+
+<!-- PAGE 6 -->
+
+<section class="page">
+
+<h1 class="title">Average Conversation 😭</h1>
+
+<div class="chat">
+
+<div class="msg left">
+Aap cute ho 😭❤️
+</div>
+
+<div class="msg right">
+Shut upppp 😭
+</div>
+
+<div class="msg left">
+Sach bol raha hoon 👀
+</div>
+
+<div class="msg right">
+Aap bhi acche ho 😭✨
+</div>
+
+<div class="msg left">
+Bas acche...? 😭
+</div>
+
+</div>
+
+<button class="btn" onclick="nextPage()">
+Last Surprise 💌
+</button>
+
+</section>
+
+<!-- PAGE 7 -->
+
+<section class="page">
+
+<h1 class="title">Secret Letter 💌</h1>
+
+<div class="letter">
+
+Irhaaaa 😭❤️<br><br>
+
+Sach bolu...?  
+Aap itni cute kyun ho yaar 😭✨<br><br>
+
+Matlab jab bhi aapka message aata hai na,
+automatic stupid si smile aa jati hai 😭💖<br><br>
+
+Aur aapki smile...
+dangerous level cute hai 😤❤️<br><br>
+
+Waise toh hum bestfriends hain,
+but honestly aap mere liye thodi zyada special ho 🌸<br><br>
+
+Bas hamesha aise hi khush rehna,
+smile karte rehna,
+aur mujhe ignore mat karna 😭✨<br><br>
+
+Aur haan...
+aaj ke din officially aap aur bhi zyada pretty lag rahi ho 👀❤️<br><br>
+
+Happy Birthdayyyy Princess 👑🎂✨<br><br>
+
+— Suraj 💖
+
+</div>
+
+<div class="secret" onclick="showPopup()">
+❤️
+</div>
+
+<button class="btn" onclick="nextPage()">
+Final Page ✨
+</button>
+
+</section>
+
+<!-- PAGE 8 -->
+
+<section class="page">
+
+<h1 class="final">Thank You For Existing ❤️</h1>
+
+<p class="text" style="margin-top:30px;">
+Aap genuinely meri life ke cutest parts mein se ek ho ✨<br><br>
+
+Aur honestly...<br>
+Aapko smile karte dekhna bohot accha lagta hai 😭💖
+</p>
+
+<button class="btn" onclick="restartPages()">
+Replay Memories ✨
+</button>
+
+</section>
+
+<!-- SECRET POPUP -->
+
+<div class="popup" id="popup">
+👀❤️<br><br>
+Lowkey...<br>
+I think I like you a little too much 😭✨
+<br><br>
+<button class="btn" onclick="closePopup()">Close</button>
+</div>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* STARS */
+
+let stars=document.querySelector(".stars");
+
+for(let i=0;i<300;i++){
+
+let star=document.createElement("span");
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*3+"s";
+
+stars.appendChild(star);
+
+}
+
+/* PAGE SYSTEM */
+
+let currentPage=0;
+
+const pages=document.querySelectorAll(".page");
+
+function nextPage(){
+
+pages[currentPage].classList.remove("active");
+
+currentPage++;
+
+pages[currentPage].classList.add("active");
+
+}
+
+function restartPages(){
+
+pages[currentPage].classList.remove("active");
+
+currentPage=0;
+
+pages[currentPage].classList.add("active");
+
+}
+
+/* HEART CURSOR */
+
+document.addEventListener("mousemove",(e)=>{
+
+let heart=document.createElement("div");
+
+heart.className="cursor";
+
+heart.innerHTML="💖";
+
+heart.style.left=e.pageX+"px";
+
+heart.style.top=e.pageY+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},1000);
+
+});
+
+/* POPUP */
+
+function showPopup(){
+
+document.getElementById("popup").style.display="block";
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+/* TYPING */
+
+const text="Ek chota sa surprise hai 😭❤️ But warning ⚠️ Andar bohot zyada cuteness aur thoda hidden pyaar ho sakta hai 👀✨";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,50);
+
+}
+
+}
+
+typing();
+
+</script>
+
+</body>
+</html>
